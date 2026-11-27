@@ -1,0 +1,330 @@
+﻿{
+  "info": {
+    "_postman_id": "d945c45a-09a1-456b-9bfb-fe500b4003e4",
+    "name": "AA01 - SeguridadDistribuida",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57528385",
+    "_collection_link": "https://go.postman.co/collection/57528385-d945c45a-09a1-456b-9bfb-fe500b4003e4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "POST - Registrar Cliente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"nombre\": \"Justin Prueba\",\r\n    \"correo\": \"zambranojustin400@gmail.com\",\r\n    \"password\": \"Prueba1234\",\r\n    \"confirmarPassword\": \"Prueba1234\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7213/api/Auth/registro",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7213",
+          "path": [
+            "api",
+            "Auth",
+            "registro"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Login Cliente",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"correo\": \"zambranojustin400@gmail.com\",\r\n    \"password\": \"Prueba1234\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7213/api/Auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7213",
+          "path": [
+            "api",
+            "Auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Mi Perfil",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7229/api/Usuarios/mi-perfil",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7229",
+          "path": [
+            "api",
+            "Usuarios",
+            "mi-perfil"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Actualizar Mi Perfil",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"nombre\": \"Justin Actualizado\",\r\n    \"apellido\": \"Zambrano\",\r\n    \"telefono\": \"0991234567\",\r\n    \"direccion\": \"Quito, Ecuador\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7229/api/Usuarios/mi-perfil",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7229",
+          "path": [
+            "api",
+            "Usuarios",
+            "mi-perfil"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Listar Perfiles Admin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7229/api/Usuarios/listar",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7229",
+          "path": [
+            "api",
+            "Usuarios",
+            "listar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Mi Perfil Sin Token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7229/api/Usuarios/mi-perfil",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7229",
+          "path": [
+            "api",
+            "Usuarios",
+            "mi-perfil"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Notificaciones Sin Autorizacion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"destinatario\": \"prueba@example.com\",\r\n    \"asunto\": \"Prueba de seguridad\",\r\n    \"mensaje\": \"Este correo no debe enviarse.\",\r\n    \"tipo\": \"Prueba\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7207/api/Notificaciones/enviar",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7207",
+          "path": [
+            "api",
+            "Notificaciones",
+            "enviar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Registro Datos Invalidos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n    \"nombre\": \"\",\r\n    \"correo\": \"correo-invalido\",\r\n    \"password\": \"123\",\r\n    \"confirmarPassword\": \"456\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7213/api/Auth/registro",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7213",
+          "path": [
+            "api",
+            "Auth",
+            "registro"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Login Incorrecto",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7213/api/Auth/login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7213",
+          "path": [
+            "api",
+            "Auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Recuperar ContraseÃ±a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Restablecer ContraseÃ±a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Listar Usuarios Admin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Cambiar Rol Usuario",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Desactivar Usuario",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
